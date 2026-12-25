@@ -50,12 +50,11 @@ Leave the other fields as they are.
 
 ## How it works
 
-```
-Streamlit page  ->  FastAPI /predict  ->  saved scikit-learn pipeline  ->  grade, flag, factors
-                          |
-                          v
-                   logs/predictions.jsonl  ->  drift check  ->  a person decides to retrain
-```
+![At-risk student on the web page](docs/screenshots/02_at_risk.png)
+
+![System architecture](docs/system_architecture.png)
+
+The full [pipeline diagram](docs/pipeline_diagram.png) and more [screenshots](docs/screenshots) are in `docs/`.
 
 There are two models, because a teacher can be in two situations. The API picks one from the grades it is given.
 
@@ -112,6 +111,7 @@ Three algorithms were compared with 5-fold cross-validation on 519 training stud
 
 - The early-warning model misses the project's recall target of 0.70. An "on track" result from it is weak evidence.
 - The test set has only 20 at-risk students, so recall can shift a lot with a few students.
+- The main model underestimates top students: with G1 and G2 both 20 it predicts 16.95.
 - The data covers two schools in one country. The models should not be used elsewhere without new data.
 - Eleven training students have a final grade of 0. Removing them raised the main model's cross-validated MAE from 0.76 to 0.81, so they were kept.
 
@@ -129,6 +129,7 @@ config/config.yaml            all settings
 data/raw/                     original dataset
 models/                       current models and their metadata
 reports/                      charts, metrics, demo outputs
+docs/                         diagrams and screenshots
 src/student_performance/
   data.py  features.py        cleaning, checks, split, preprocessing
   train.py  evaluate.py       model comparison, metrics, MLflow
