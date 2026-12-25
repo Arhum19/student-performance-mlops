@@ -1,0 +1,21 @@
+{
+  "note": "DEMO. Group 1 is real held-out students. Group 2 is SIMULATED data.",
+  "real_held_out_students": {
+    "status": "ok",
+    "records": 130,
+    "drifted_features": {},
+    "highest_psi": 0.063
+  },
+  "simulated_different_students": {
+    "status": "retrain_suggested",
+    "records": 130,
+    "drifted_features": {
+      "studytime": 4.177,
+      "absences": 3.904,
+      "age": 2.558,
+      "G1": 1.763,
+      "G2": 1.597
+    },
+    "highest_psi": 4.177
+  }
+}
