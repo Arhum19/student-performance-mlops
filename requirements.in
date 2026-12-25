@@ -1,0 +1,14 @@
+numpy
+pandas
+scikit-learn
+matplotlib
+seaborn
+mlflow
+PyYAML
+joblib
+fastapi
+uvicorn
+streamlit
+requests
+pytest
+httpx

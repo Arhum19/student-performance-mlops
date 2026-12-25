@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+mlflow.db
+mlruns/
+mlartifacts/
+logs/
+data/processed/
+*.egg-info/
+reports/drift_report.json

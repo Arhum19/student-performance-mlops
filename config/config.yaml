@@ -1,0 +1,45 @@
+# All settings that may change live here, not in the code.
+paths:
+  raw_data: data/raw/student-por.csv
+  processed_dir: data/processed
+  models_dir: models
+  reports_dir: reports
+
+data:
+  expected_rows: 649
+  expected_columns: 33
+  target: G3
+  pass_mark: 10        # predicted grade below this = at risk
+  max_grade: 20
+
+training:
+  random_seed: 42
+  test_size: 0.2
+  cv_folds: 5
+  n_jobs: 4            # parallel workers, kept low so the laptop stays usable
+
+mlflow:
+  tracking_uri: sqlite:///mlflow.db
+  experiment: student-grade-prediction
+
+# Values tried for each model. Every combination is scored with cross-validation.
+models:
+  linear_regression: {}
+  random_forest:
+    n_estimators: [300]
+    max_depth: [null, 8]
+    min_samples_leaf: [1, 3, 5]
+  gradient_boosting:
+    n_estimators: [100, 300]
+    learning_rate: [0.03, 0.1]
+    max_depth: [2, 3]
+
+logging:
+  folder: logs
+  app_log: app.log
+  prediction_log: predictions.jsonl
+
+drift:
+  min_records: 100          # with fewer records the check is too noisy to trust
+  psi_threshold: 0.25       # common rule of thumb: above 0.25 = large change
+  min_drifted_features: 3   # suggest retraining when this many inputs changed
