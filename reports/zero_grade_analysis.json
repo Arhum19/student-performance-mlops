@@ -1,0 +1,52 @@
+{
+  "training_students": 519,
+  "with_grade_0": 11,
+  "with_grades": {
+    "zeros_kept": {
+      "all_students": {
+        "mae": 0.7562974204085653,
+        "rmse": 1.2059324748206939,
+        "r2": 0.8524092429670563,
+        "risk_recall": 0.875,
+        "risk_precision": 0.6796116504854369,
+        "risk_f1": 0.7650273224043715
+      },
+      "mae_students_above_0": 0.6739312650222591
+    },
+    "zeros_removed": {
+      "all_students": {
+        "mae": 0.8145679815962629,
+        "rmse": 1.5136036319630934,
+        "r2": 0.7674922135001292,
+        "risk_recall": 0.8375,
+        "risk_precision": 0.7204301075268817,
+        "risk_f1": 0.7745664739884393
+      },
+      "mae_students_above_0": 0.6473433599014043
+    }
+  },
+  "early_warning": {
+    "zeros_kept": {
+      "all_students": {
+        "mae": 1.9356140728304263,
+        "rmse": 2.6013872245867944,
+        "r2": 0.3132112295323696,
+        "risk_recall": 0.525,
+        "risk_precision": 0.525,
+        "risk_f1": 0.525
+      },
+      "mae_students_above_0": 1.788908385760444
+    },
+    "zeros_removed": {
+      "all_students": {
+        "mae": 1.9059988732956872,
+        "rmse": 2.6401219088961208,
+        "r2": 0.292606375275842,
+        "risk_recall": 0.4625,
+        "risk_precision": 0.5606060606060606,
+        "risk_f1": 0.5068493150684932
+      },
+      "mae_students_above_0": 1.7264358348194457
+    }
+  }
+}
